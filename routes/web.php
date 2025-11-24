@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\PostController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -17,7 +18,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-require __DIR__.'/auth.php';
+require __DIR__ . '/auth.php';
 
 // Language Switcher Route 言語切替用ルートだよ
 Route::get('language/{locale}', function ($locale) {
@@ -26,3 +27,8 @@ Route::get('language/{locale}', function ($locale) {
 
     return redirect()->back();
 });
+
+// 投稿データの作成と保存
+Route::get('post/create', [PostController::class, 'create']);
+Route::post('post', [PostController::class, 'store'])->name('post.store');
+Route::get('post', [PostController::class, 'index']);
