@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome');
-});
+})->middleware('auth');
 
 Route::get('/dashboard', function () {
     return view('dashboard');
@@ -29,6 +29,6 @@ Route::get('language/{locale}', function ($locale) {
 });
 
 // 投稿データの作成と保存
-Route::get('post/create', [PostController::class, 'create']);
+Route::get('post/create', [PostController::class, 'create'])->middleware(['auth','admin']);
 Route::post('post', [PostController::class, 'store'])->name('post.store');
 Route::get('post', [PostController::class, 'index']);
