@@ -33,4 +33,8 @@ class PostController extends Controller
         $posts = Post::with('user')->orderBy('created_at', 'desc')->get();
         return view('post.index', compact('posts'));
     }
+
+    public function show(Post $post) {
+        return view('post.show', compact('post'));
+    }
 }
