@@ -11,10 +11,23 @@
                 <h1 class="text-lg font-semibold">
                     {{$post->title}}
                 </h1>
+                <div class="text-right flex">
+                    <a href="{{route('post.edit', $post)}}" class="flex-1">
+                        <x-primary-button>
+                            編集
+                        </x-primary-button>
+                    </a>
+
+                    <form method="post" action="{{route('post.destroy', $post)}}" class="flex-2">
+                        @csrf
+                        @method('delete')
+                        <x-primary-button class="ml-2 bg-red-700 !bg-red-700">
+                            削除
+                        </x-primary-button>
+                    </form>
+                </div>
                 <hr class="w-full">
-                <p class="mt-4 whitespace-pre-line">
-                    {{$post->body}}
-                </p>
+                <p class="mt-4 whitespace-pre-line">{{trim($post->body)}}</p>
                 <div class="text-sm font-semibold flex flex-row-reverse">
                     <p>
                         {{$post->created_at}}
