@@ -8,7 +8,7 @@ Route::resource('post', PostController::class);
 
 Route::get('/', function () {
     return view('welcome');
-})->middleware('auth');
+});
 
 Route::get('/dashboard', function () {
     return view('dashboard');
