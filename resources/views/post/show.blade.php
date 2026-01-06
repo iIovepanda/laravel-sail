@@ -18,7 +18,7 @@
                         </x-primary-button>
                     </a>
 
-                    <form method="post" action="{{route('post.destroy', $post)}}" class="flex-2">
+                    <form method="post" action="{{route('post.destroy', $post)}}" class="flex-2 delete-post">
                         @csrf
                         @method('delete')
                         <x-primary-button class="ml-2 bg-red-700 !bg-red-700">

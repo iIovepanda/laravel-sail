@@ -13,7 +13,7 @@ class PostController extends Controller
     public function index()
     {
         //$posts = Post::all();
-        $posts = Post::paginate(10);
+        $posts = Post::latest()-> paginate(10);
         return view('post.index', compact('posts'));
     }
 
@@ -53,6 +53,9 @@ class PostController extends Controller
      */
     public function edit(Post $post)
     {
+        if ($post->user_id !== auth()->id()) {
+            abort(403);
+        }
         return view('post.edit', compact('post'));
     }
 
@@ -61,6 +64,9 @@ class PostController extends Controller
      */
     public function update(Request $request, Post $post)
     {
+        if ($post->user_id !== auth()->id()) {
+            abort(403);
+        }
         $validated = $request->validate([
             'title' => 'required|max:20',
             'body' => 'required|max:400',
@@ -76,6 +82,9 @@ class PostController extends Controller
      */
     public function destroy(Request $request, Post $post)
     {
+        if ($post->user_id !== auth()->id()) {
+            abort(403);
+        }
         $post->delete();
         $request->session()->flash('message', '削除しました');
         return redirect()->route('post.index');

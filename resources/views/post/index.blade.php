@@ -12,12 +12,13 @@
             </div>
         @endif
         @foreach($posts as $post)
-        <div class="mt-4 p-8 bg-white w-full rounded-2xl">
+        <div class="mt-4 p-8 bg-white w-full rounded-2xl
+        hover:bg-blue-50 cursor-pointer
+        transition-colors duration-200">
+        <a href="{{route('post.show', $post)}}">
             <h1 class="p-4 text-lg font-semibold">
-                件名：
-                <a href="{{route('post.show', $post)}}" class="text-blue-600">
-                    {{$post->title}}
-                </a>
+                件名：{{$post->title}}
+
             </h1>
             <hr class="w-full">
             <p class="mt-4 p-4">
@@ -33,5 +34,6 @@
         <div class="mb-4">
             {{ $posts->links() }}
         </div>
+        </a>
     </div>
 </x-app-layout>
