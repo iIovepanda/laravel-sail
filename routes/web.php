@@ -8,7 +8,7 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::middleware('auth')->group(function () {
+Route::middleware('verified')->group(function () {
     Route::resource('post', PostController::class);
 
     Route::get('/dashboard', function () {
